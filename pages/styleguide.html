@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Guide | Wanderly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .sg-block { margin-bottom: var(--space-7); }
+    .sg-block > h2 { margin-bottom: var(--space-2); }
+    .sg-block > p { margin-bottom: var(--space-5); }
+    .swatch { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+    .swatch div:first-child { height: 80px; }
+    .swatch div:last-child { padding: var(--space-3); font-size: 0.85rem; }
+    .swatch code { color: var(--muted); }
+    pre { background: var(--text); color: #e2e8f0; padding: var(--space-4); border-radius: var(--radius-sm); overflow-x: auto; font-size: 0.82rem; margin-top: var(--space-3); }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="../index.html" class="logo"><span class="logo-mark">✈</span><span class="logo-text">Wander<span>ly</span></span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="weather.html">Weather</a></li>
+          <li><a href="itinerary.html">Itinerary</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">For the team</span>
+        <h1>Wanderly Style Guide</h1>
+        <p>All shared styles from <code>css/style.css</code> in one place.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="sg-block">
+          <h2>Colours</h2>
+          <p>Use the CSS variables, e.g. <code>color: var(--primary)</code>. Never hard-code hex values in page CSS.</p>
+          <div class="grid grid-4">
+            <div class="swatch"><div style="background:var(--primary)"></div><div><strong>Primary</strong><br><code>--primary</code></div></div>
+            <div class="swatch"><div style="background:var(--primary-dark)"></div><div><strong>Primary dark</strong><br><code>--primary-dark</code></div></div>
+            <div class="swatch"><div style="background:var(--accent)"></div><div><strong>Accent</strong><br><code>--accent</code></div></div>
+            <div class="swatch"><div style="background:var(--text)"></div><div><strong>Text</strong><br><code>--text</code></div></div>
+            <div class="swatch"><div style="background:var(--muted)"></div><div><strong>Muted</strong><br><code>--muted</code></div></div>
+            <div class="swatch"><div style="background:var(--bg)"></div><div><strong>Background</strong><br><code>--bg</code></div></div>
+            <div class="swatch"><div style="background:var(--success)"></div><div><strong>Success</strong><br><code>--success</code></div></div>
+            <div class="swatch"><div style="background:var(--danger)"></div><div><strong>Danger</strong><br><code>--danger</code></div></div>
+          </div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Typography</h2>
+          <p>Headings use Poppins, body text uses Inter.</p>
+          <span class="eyebrow">Eyebrow label</span>
+          <h1>Heading 1</h1>
+          <h2>Heading 2</h2>
+          <h3>Heading 3</h3>
+          <h4>Heading 4</h4>
+          <p class="mt-2">Body paragraph in muted colour. <a href="#">This is a link.</a></p>
+        </div>
+
+        <div class="sg-block">
+          <h2>Buttons</h2>
+          <p>Combine <code>.btn</code> with a style and an optional size.</p>
+          <div class="flex flex-wrap gap-2 items-center">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-accent">Accent</button>
+            <button class="btn btn-outline">Outline</button>
+            <button class="btn btn-ghost">Ghost</button>
+            <button class="btn btn-primary btn-sm">Small</button>
+            <button class="btn btn-accent btn-lg">Large</button>
+            <button class="btn btn-primary" disabled>Disabled</button>
+          </div>
+          <pre>&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;</pre>
+        </div>
+
+        <div class="sg-block">
+          <h2>Cards</h2>
+          <p><code>.card</code> + <code>.card-hover</code> for clickable cards. Use <code>.grid .grid-3</code> for a destination grid.</p>
+          <div class="grid grid-3">
+            <div class="card card-hover">
+              <img class="card-img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=70" alt="Paris">
+              <div class="card-body">
+                <span class="badge mb-2">Europe</span>
+                <h3 class="card-title">Paris</h3>
+                <p>Cafés, museums and the Eiffel Tower.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>Card with header</h3><span class="badge badge-accent">New</span></div>
+              <div class="card-body"><p>Card body content goes here.</p></div>
+              <div class="card-footer"><button class="btn btn-primary btn-sm">Action</button></div>
+            </div>
+            <div class="summary-card">
+              <p class="text-sm">Total budget</p>
+              <h2>€2,450</h2>
+              <p class="text-sm mt-2">Use <code>.summary-card</code> for highlight totals.</p>
+            </div>
+          </div>
+          <div class="grid grid-4 mt-4">
+            <div class="stat"><div class="stat-label">Stat label</div><div class="stat-value">1,234</div></div>
+            <div class="stat"><div class="stat-label">Days</div><div class="stat-value">7</div></div>
+            <div class="stat"><div class="stat-label">Spent</div><div class="stat-value">€860</div></div>
+            <div class="stat"><div class="stat-label">Left</div><div class="stat-value text-primary">€1,590</div></div>
+          </div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Forms</h2>
+          <p>Add <code>.is-invalid</code> to an input and show a <code>.error-text</code> for validation errors.</p>
+          <div class="grid grid-2">
+            <div>
+              <div class="form-group">
+                <label for="sg-name">Name</label>
+                <input id="sg-name" class="input" placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label for="sg-email">Email</label>
+                <input id="sg-email" class="input is-invalid" value="not-an-email">
+                <span class="error-text">Please enter a valid email address.</span>
+              </div>
+              <div class="form-group">
+                <label for="sg-select">Currency</label>
+                <select id="sg-select" class="select"><option>EUR</option><option>USD</option></select>
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label for="sg-msg">Message</label>
+                <textarea id="sg-msg" class="textarea" placeholder="Write something…"></textarea>
+              </div>
+              <label>Search bar</label>
+              <div class="search-bar mt-2" style="box-shadow:var(--shadow)">
+                <input class="input" placeholder="Search destinations">
+                <button class="btn btn-accent">Search</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Badges, chips &amp; alerts</h2>
+          <p>Use <code>.chip</code> on dark/photo backgrounds and <code>.chip .chip-light</code> on light ones.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="badge">Default</span>
+            <span class="badge badge-accent">Accent</span>
+            <span class="badge badge-success">Success</span>
+            <span class="badge badge-warning">Warning</span>
+            <span class="badge badge-danger">Danger</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button class="chip chip-light active">Beach</button>
+            <button class="chip chip-light">Mountains</button>
+            <button class="chip chip-light">City</button>
+          </div>
+          <div class="alert mb-2"><span>ℹ️</span><div>Info alert: neutral message.</div></div>
+          <div class="alert alert-success mb-2"><span>✅</span><div>Success: your trip was saved.</div></div>
+          <div class="alert alert-warning mb-2"><span>⚠️</span><div>Warning: you're over budget.</div></div>
+          <div class="alert alert-danger"><span>⛔</span><div>Error: something went wrong.</div></div>
+        </div>
+
+        <div class="sg-block">
+          <h2>Tabs, loading &amp; accordion</h2>
+          <p>Accordion and tabs are wired up with jQuery at the bottom of this page.</p>
+          <div class="grid grid-2">
+            <div>
+              <div class="tabs mb-4">
+                <button class="tab active">All</button>
+                <button class="tab">Food</button>
+                <button class="tab">Transport</button>
+              </div>
+              <div class="loading"><div class="spinner"></div><span>Loading…</span></div>
+              <div class="skeleton" style="height:18px;margin-bottom:8px"></div>
+              <div class="skeleton" style="height:18px;width:70%"></div>
+            </div>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-header">Do I need a visa? <span class="chevron">▾</span></button>
+                <div class="accordion-body"><p>It depends on your passport and destination.</p></div>
+              </div>
+              <div class="accordion-item">
+                <button class="accordion-header">Can I save my itinerary? <span class="chevron">▾</span></button>
+                <div class="accordion-body"><p>Yes, plans are saved in your browser with localStorage.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">© <span class="js-year"></span> Wanderly · Group Travel Planner Project</div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    $(".accordion-header").on("click", function () {
+      const $item = $(this).parent();
+      $item.toggleClass("open").find(".accordion-body").stop(true, true).slideToggle(250);
+    });
+    $(".tab").on("click", function () {
+      $(this).addClass("active").siblings().removeClass("active");
+    });
+  </script>
+</body>
+</html>
