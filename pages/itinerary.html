@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Itinerary | Wanderly</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/itinerary.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="../index.html" class="logo"><span class="logo-mark">✈</span><span class="logo-text">Wander<span>ly</span></span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="weather.html">Weather</a></li>
+          <li><a href="itinerary.html">Itinerary</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-header itinerary-header">
+        <div class="container">
+          <span class="eyebrow">Itinerary</span>
+          <h1>Plan your trip with ease</h1>
+          <p>Organize your travel plans, activities, and accommodations in one convenient place.</p>
+        </div>
+    </section>
+    
+    <section class="section">
+    <div class="container">
+
+        <div class="card mb-4">
+        <div class="card-header">
+            <h3>Add an activity</h3>
+            <span class="badge badge-accent">Itinerary</span>
+        </div>
+        <div class="card-body">
+            <form id="event-form" class="event-form" autocomplete="off">
+            <div class="form-group">
+                <label for="event-title">Activity</label>
+                <input id="event-title" class="input" type="text" placeholder="Museum visit" required>
+            </div>
+            <div class="form-group">
+                <label for="event-city">City</label>
+                <input id="event-city" class="input" type="text" placeholder="Lisbon" required>
+            </div>
+            <div class="form-group">
+                <label for="event-date">Date</label>
+                <input id="event-date" class="input" type="date" required>
+            </div>
+            <div class="form-group">
+                <label for="event-time">Time (optional)</label>
+                <input id="event-time" class="input" type="time">
+            </div>
+            <button class="btn btn-primary" type="submit">Add to itinerary</button>
+            </form>
+        </div>
+        </div>
+
+        <div class="grid grid-3 mb-4">
+        <div class="stat">
+            <div class="stat-label">Activities</div>
+            <div class="stat-value" id="stat-activities">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Cities</div>
+            <div class="stat-value" id="stat-cities">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Days with plans</div>
+            <div class="stat-value" id="stat-days">0</div>
+        </div>
+        </div>
+
+        <div class="card">
+        <div class="card-body">
+            <div id="calendar"></div>
+        </div>
+    </section>
+     
+
+
+    <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="logo mb-4"><span class="logo-mark">✈</span>Wanderly</a>
+          <p>Plan smarter trips: destinations, weather, itineraries and budgets in one place.</p>
+        </div>
+        <div>
+          <h4>Plan</h4>
+          <a href="weather.html">Weather</a>
+          <a href="itinerary.html">Itinerary</a>
+          <a href="budget.html">Budget</a>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <a href="contact.html">Contact</a>
+          <a href="contact.html#faq">FAQ</a>
+          <a href="contact.html#quiz">Trip quiz</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© <span class="js-year"></span> Wanderly · Group Travel Planner Project</div>
+    </div>
+  </footer>
+  </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/itinerary.js"></script>
+</body>
