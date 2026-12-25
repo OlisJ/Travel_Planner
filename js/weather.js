@@ -1,37 +1,38 @@
+// Returns a Bootstrap Icons class name (https://icons.getbootstrap.com) in `icon`.
 // WMO weather codes: https://open-meteo.com/en/docs
 function weatherCodeToInfo(code, isDay) {
   const night = isDay === 0;
   const map = {
-    0:  { label: "Clear sky",            icon: night ? "🌙" : "☀️", group: "clear" },
-    1:  { label: "Mainly clear",         icon: night ? "🌙" : "🌤️", group: "clear" },
-    2:  { label: "Partly cloudy",        icon: night ? "☁️" : "⛅", group: "cloudy" },
-    3:  { label: "Overcast",             icon: "☁️", group: "cloudy" },
-    45: { label: "Fog",                  icon: "🌫️", group: "fog" },
-    48: { label: "Freezing fog",         icon: "🌫️", group: "fog" },
-    51: { label: "Light drizzle",        icon: "🌦️", group: "rain" },
-    53: { label: "Drizzle",              icon: "🌦️", group: "rain" },
-    55: { label: "Heavy drizzle",        icon: "🌧️", group: "rain" },
-    56: { label: "Freezing drizzle",     icon: "🌧️", group: "rain" },
-    57: { label: "Freezing drizzle",     icon: "🌧️", group: "rain" },
-    61: { label: "Light rain",           icon: "🌦️", group: "rain" },
-    63: { label: "Rain",                 icon: "🌧️", group: "rain" },
-    65: { label: "Heavy rain",           icon: "🌧️", group: "rain" },
-    66: { label: "Freezing rain",        icon: "🌧️", group: "rain" },
-    67: { label: "Freezing rain",        icon: "🌧️", group: "rain" },
-    71: { label: "Light snow",           icon: "🌨️", group: "snow" },
-    73: { label: "Snow",                 icon: "🌨️", group: "snow" },
-    75: { label: "Heavy snow",           icon: "❄️", group: "snow" },
-    77: { label: "Snow grains",          icon: "🌨️", group: "snow" },
-    80: { label: "Rain showers",         icon: "🌦️", group: "rain" },
-    81: { label: "Rain showers",         icon: "🌧️", group: "rain" },
-    82: { label: "Violent showers",      icon: "⛈️", group: "storm" },
-    85: { label: "Snow showers",         icon: "🌨️", group: "snow" },
-    86: { label: "Heavy snow showers",   icon: "❄️", group: "snow" },
-    95: { label: "Thunderstorm",         icon: "⛈️", group: "storm" },
-    96: { label: "Thunderstorm & hail",  icon: "⛈️", group: "storm" },
-    99: { label: "Thunderstorm & hail",  icon: "⛈️", group: "storm" }
+    0:  { label: "Clear sky",            icon: night ? "bi-moon-stars" : "bi-sun", group: "clear" },
+    1:  { label: "Mainly clear",         icon: night ? "bi-cloud-moon" : "bi-cloud-sun", group: "clear" },
+    2:  { label: "Partly cloudy",        icon: night ? "bi-cloud-moon" : "bi-cloud-sun", group: "cloudy" },
+    3:  { label: "Overcast",             icon: "bi-clouds", group: "cloudy" },
+    45: { label: "Fog",                  icon: "bi-cloud-fog2", group: "fog" },
+    48: { label: "Freezing fog",         icon: "bi-cloud-fog2", group: "fog" },
+    51: { label: "Light drizzle",        icon: "bi-cloud-drizzle", group: "rain" },
+    53: { label: "Drizzle",              icon: "bi-cloud-drizzle", group: "rain" },
+    55: { label: "Heavy drizzle",        icon: "bi-cloud-rain", group: "rain" },
+    56: { label: "Freezing drizzle",     icon: "bi-cloud-sleet", group: "rain" },
+    57: { label: "Freezing drizzle",     icon: "bi-cloud-sleet", group: "rain" },
+    61: { label: "Light rain",           icon: "bi-cloud-drizzle", group: "rain" },
+    63: { label: "Rain",                 icon: "bi-cloud-rain", group: "rain" },
+    65: { label: "Heavy rain",           icon: "bi-cloud-rain-heavy", group: "rain" },
+    66: { label: "Freezing rain",        icon: "bi-cloud-sleet", group: "rain" },
+    67: { label: "Freezing rain",        icon: "bi-cloud-sleet", group: "rain" },
+    71: { label: "Light snow",           icon: "bi-cloud-snow", group: "snow" },
+    73: { label: "Snow",                 icon: "bi-cloud-snow", group: "snow" },
+    75: { label: "Heavy snow",           icon: "bi-snow", group: "snow" },
+    77: { label: "Snow grains",          icon: "bi-cloud-snow", group: "snow" },
+    80: { label: "Rain showers",         icon: "bi-cloud-rain", group: "rain" },
+    81: { label: "Rain showers",         icon: "bi-cloud-rain-heavy", group: "rain" },
+    82: { label: "Violent showers",      icon: "bi-cloud-lightning-rain", group: "storm" },
+    85: { label: "Snow showers",         icon: "bi-cloud-snow", group: "snow" },
+    86: { label: "Heavy snow showers",   icon: "bi-snow", group: "snow" },
+    95: { label: "Thunderstorm",         icon: "bi-cloud-lightning-rain", group: "storm" },
+    96: { label: "Thunderstorm & hail",  icon: "bi-cloud-hail", group: "storm" },
+    99: { label: "Thunderstorm & hail",  icon: "bi-cloud-hail", group: "storm" }
   };
-  return map[code] || { label: "Unknown", icon: "🌡️", group: "cloudy" };
+  return map[code] || { label: "Unknown", icon: "bi-thermometer-half", group: "cloudy" };
 }
 window.weatherCodeToInfo = weatherCodeToInfo;
 
@@ -45,6 +46,42 @@ $(function () {
   const $error = $("#error-alert");
   const $results = $("#results");
   const $btn = $("#search-btn");
+  // Unsplash photo IDs. URLs are built at the size the screen actually needs.
+  const DEFAULT_BG = "1499856871958-5b9627545d1a";
+  const CITY_BG = {
+    "paris":     "1502602898657-3e91760cbb34",
+    "tokyo":     "1540959733332-eab4deabeeaf",
+    "new york":  "1496442226666-8d4d0e62e6e9",
+    "rome":      "1552832230-c0197dd311b5",
+    "barcelona": "1583422409516-2895a77efded",
+    "bali":      "1537996194471-e657df975ab4"
+  };
+  // Round to 400px steps so the CDN cache is shared, cap at 1600px.
+  const BG_WIDTH = Math.min(1600, Math.ceil((window.innerWidth * (window.devicePixelRatio || 1)) / 400) * 400);
+  const bgCache = {};
+
+  function bgUrl(cityName) {
+    const id = CITY_BG[(cityName || "").toLowerCase()] || DEFAULT_BG;
+    return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${BG_WIDTH}&q=70`;
+  }
+
+  // Starts downloading a photo once; later calls reuse the same request.
+  function preloadBg(url) {
+    if (!bgCache[url]) {
+      bgCache[url] = $.Deferred();
+      const img = new Image();
+      img.onload = function () {
+        const ready = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+        ready.then(function () { bgCache[url].resolve(); });
+      };
+      img.onerror = function () { delete bgCache[url]; };
+      img.src = url;
+    }
+    return bgCache[url].promise();
+  }
+
+  const $header = $(".wx-header");
+  let currentBg = null;
   let clockTimer = null;
   let hasResults = false;
 
@@ -62,6 +99,22 @@ $(function () {
 
   function round(n) {
     return Math.round(n);
+  }
+
+  // Cross-fades the header photo: preload, then fade a new layer in over the old one.
+  function setHeaderBackground(cityName) {
+    const url = bgUrl(cityName);
+    if (url === currentBg) return;
+    currentBg = url;
+    preloadBg(url).then(function () {
+      if (url !== currentBg) return;
+      const $old = $header.children(".wx-bg");
+      $("<div class='wx-bg'>")
+        .css("background-image", `url("${url}")`)
+        .hide()
+        .prependTo($header)
+        .fadeIn(400, function () { $old.remove(); });
+    });
   }
 
   function showLoading() {
@@ -146,8 +199,9 @@ $(function () {
     $("#city-coords").text(`${city.latitude.toFixed(2)}°, ${city.longitude.toFixed(2)}°`);
     $("#city-elevation").text(city.elevation != null ? `${round(city.elevation)} m` : "—");
     startClock(wx.timezone);
+    setHeaderBackground(city.name);
 
-    $("#now-icon").text(info.icon);
+    $("#now-icon").attr("class", `wx-now-icon bi ${info.icon}`);
     $("#now-temp").text(round(cur.temperature_2m));
     $("#now-label").text(info.label);
     $("#now-range").text(`H: ${round(daily.temperature_2m_max[0])}° · L: ${round(daily.temperature_2m_min[0])}°`);
@@ -181,24 +235,24 @@ $(function () {
     const maxRain = Math.max.apply(null, daily.precipitation_probability_max.map((p) => p || 0));
     const uv = daily.uv_index_max[0] || 0;
 
-    if (info.group === "storm") tips.push(["⛈️", "Thunderstorms around: check local alerts and have an indoor plan ready."]);
-    if (info.group === "rain" || maxRain >= 50) tips.push(["☂️", `Up to ${maxRain}% chance of rain this week, so pack an umbrella or a rain jacket.`]);
-    if (info.group === "snow") tips.push(["🥾", "Snow is expected: bring waterproof boots and allow extra travel time."]);
-    if (temp >= 28) tips.push(["🥤", "It's hot! Carry a refillable water bottle and plan outdoor visits for the morning or evening."]);
-    else if (temp <= 0) tips.push(["🧤", "Freezing temperatures: pack thermal layers, gloves and a hat. Watch out for ice."]);
-    else if (temp <= 10) tips.push(["🧥", "Chilly weather: bring a warm coat and layers you can take off indoors."]);
-    if (uv >= 6) tips.push(["🧴", `UV index is high (${round(uv)}): use SPF 50 sunscreen and wear sunglasses.`]);
-    if (cur.wind_speed_10m >= 30) tips.push(["💨", "Strong winds: a windproof jacket will help and umbrellas may struggle."]);
-    if (cur.relative_humidity_2m >= 80 && temp >= 20) tips.push(["👕", "Humid air: light, breathable clothes will keep you comfortable."]);
-    if (info.group === "clear" && temp > 10 && temp < 28) tips.push(["🚶", "Great conditions for walking tours and exploring outdoors."]);
+    if (info.group === "storm") tips.push(["bi-cloud-lightning-rain", "Thunderstorms around: check local alerts and have an indoor plan ready."]);
+    if (info.group === "rain" || maxRain >= 50) tips.push(["bi-umbrella", `Up to ${maxRain}% chance of rain this week, so pack an umbrella or a rain jacket.`]);
+    if (info.group === "snow") tips.push(["bi-snow2", "Snow is expected: bring waterproof boots and allow extra travel time."]);
+    if (temp >= 28) tips.push(["bi-cup-straw", "It's hot! Carry a refillable water bottle and plan outdoor visits for the morning or evening."]);
+    else if (temp <= 0) tips.push(["bi-thermometer-snow", "Freezing temperatures: pack thermal layers, gloves and a hat. Watch out for ice."]);
+    else if (temp <= 10) tips.push(["bi-thermometer-low", "Chilly weather: bring a warm coat and layers you can take off indoors."]);
+    if (uv >= 6) tips.push(["bi-brightness-high", `UV index is high (${round(uv)}): use SPF 50 sunscreen and wear sunglasses.`]);
+    if (cur.wind_speed_10m >= 30) tips.push(["bi-wind", "Strong winds: a windproof jacket will help and umbrellas may struggle."]);
+    if (cur.relative_humidity_2m >= 80 && temp >= 20) tips.push(["bi-moisture", "Humid air: light, breathable clothes will keep you comfortable."]);
+    if (info.group === "clear" && temp > 10 && temp < 28) tips.push(["bi-person-walking", "Great conditions for walking tours and exploring outdoors."]);
 
     const myOffset = -new Date().getTimezoneOffset() * 60;
     const diffHours = (utcOffset - myOffset) / 3600;
     if (diffHours === 0) {
-      tips.push(["🕒", "Same time zone as you: no jet lag to worry about."]);
+      tips.push(["bi-clock", "Same time zone as you: no jet lag to worry about."]);
     } else {
       const abs = Math.abs(diffHours);
-      tips.push(["🕒", `Local time is ${abs} hour${abs === 1 ? "" : "s"} ${diffHours > 0 ? "ahead of" : "behind"} you.`]);
+      tips.push(["bi-clock", `Local time is ${abs} hour${abs === 1 ? "" : "s"} ${diffHours > 0 ? "ahead of" : "behind"} you.`]);
     }
     return tips;
   }
@@ -207,7 +261,7 @@ $(function () {
     const $list = $("#tips-list").empty();
     tips.forEach(function (tip, i) {
       $("<li>")
-        .append($("<span class='tip-icon'>").text(tip[0]))
+        .append($("<i>").addClass(`tip-icon bi ${tip[0]}`).attr("aria-hidden", "true"))
         .append($("<span>").text(tip[1]))
         .hide()
         .appendTo($list)
@@ -236,8 +290,15 @@ $(function () {
     $(this).removeClass("is-invalid");
   });
 
+  // Start the download as soon as the user points at (or tabs to) a chip.
+  $(".wx-chips").on("mouseenter focusin touchstart", ".chip", function () {
+    preloadBg(bgUrl($(this).data("city")));
+  });
+
   $(".wx-chips").on("click", ".chip", function () {
-    searchCity($(this).data("city"));
+    const cityName = $(this).data("city");
+    setHeaderBackground(cityName);
+    searchCity(cityName);
   });
 
   $("#error-close").on("click", function () {
@@ -257,4 +318,15 @@ $(function () {
   });
 
   searchCity(localStorage.getItem(STORAGE_KEY) || DEFAULT_CITY);
+
+  // After the page has loaded, quietly fetch the remaining city photos one by one.
+  $(window).on("load", function () {
+    const queue = Object.keys(CITY_BG).map(bgUrl);
+    const idle = window.requestIdleCallback || function (cb) { setTimeout(cb, 300); };
+    (function next() {
+      const url = queue.shift();
+      if (!url) return;
+      idle(function () { preloadBg(url).always(next); });
+    })();
+  });
 });

@@ -7,8 +7,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/weather.css">
 </head>
@@ -39,7 +41,7 @@
 
         <form id="city-form" class="search-bar" autocomplete="off">
           <input id="city-input" class="input" type="text" placeholder="Search a city, e.g. Lisbon" aria-label="City name">
-          <button id="search-btn" class="btn btn-accent" type="submit">🔍 Search</button>
+          <button id="search-btn" class="btn btn-accent" type="submit"><i class="bi bi-search"></i> Search</button>
         </form>
 
         <div class="wx-chips flex flex-wrap gap-2 mt-4">
@@ -62,12 +64,12 @@
         </div>
 
         <div id="error-alert" class="alert alert-danger mb-6" style="display:none" role="alert">
-          <span>⚠️</span>
+          <i class="bi bi-exclamation-triangle-fill wx-alert-icon"></i>
           <div class="wx-error-body">
             <strong>Something went wrong</strong>
             <p id="error-text" class="text-sm">Please try again.</p>
           </div>
-          <button id="error-close" class="btn btn-ghost btn-sm" aria-label="Dismiss">✕</button>
+          <button id="error-close" class="btn btn-ghost btn-sm" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
         </div>
 
         <div id="results" style="display:none">
@@ -82,16 +84,16 @@
                 </div>
               </div>
               <button class="btn btn-ghost btn-icon section-toggle" aria-expanded="true" aria-label="Collapse section">
-                <span class="chevron rotated">▾</span>
+                <span class="chevron rotated"><i class="bi bi-chevron-down"></i></span>
               </button>
             </div>
             <div class="collapsible-body card-body">
               <div class="grid grid-auto wx-stats">
-                <div class="stat"><div class="stat-label">🕒 Local time</div><div class="stat-value" id="city-time">--:--</div><div class="text-sm text-muted" id="city-date"></div></div>
-                <div class="stat"><div class="stat-label">👥 Population</div><div class="stat-value" id="city-population">—</div></div>
-                <div class="stat"><div class="stat-label">🌐 Timezone</div><div class="stat-value wx-small" id="city-timezone">—</div></div>
-                <div class="stat"><div class="stat-label">📍 Coordinates</div><div class="stat-value wx-small" id="city-coords">—</div></div>
-                <div class="stat"><div class="stat-label">⛰️ Elevation</div><div class="stat-value" id="city-elevation">—</div></div>
+                <div class="stat"><div class="stat-label"><i class="bi bi-clock"></i> Local time</div><div class="stat-value" id="city-time">--:--</div><div class="text-sm text-muted" id="city-date"></div></div>
+                <div class="stat"><div class="stat-label"><i class="bi bi-people"></i> Population</div><div class="stat-value" id="city-population">—</div></div>
+                <div class="stat"><div class="stat-label"><i class="bi bi-globe2"></i> Timezone</div><div class="stat-value wx-small" id="city-timezone">—</div></div>
+                <div class="stat"><div class="stat-label"><i class="bi bi-geo-alt"></i> Coordinates</div><div class="stat-value wx-small" id="city-coords">—</div></div>
+                <div class="stat"><div class="stat-label"><i class="bi bi-triangle"></i> Elevation</div><div class="stat-value" id="city-elevation">—</div></div>
               </div>
             </div>
           </article>
@@ -101,13 +103,13 @@
               <div class="card-header">
                 <h3>Current weather</h3>
                 <button class="btn btn-ghost btn-icon section-toggle" aria-expanded="true" aria-label="Collapse section">
-                  <span class="chevron rotated">▾</span>
+                  <span class="chevron rotated"><i class="bi bi-chevron-down"></i></span>
                 </button>
               </div>
               <div class="collapsible-body">
                 <div class="wx-now" id="wx-now">
                   <div class="wx-now-main">
-                    <span class="wx-now-icon" id="now-icon">☀️</span>
+                    <i class="wx-now-icon bi bi-sun" id="now-icon"></i>
                     <div>
                       <div class="wx-now-temp"><span id="now-temp">--</span><sup>°C</sup></div>
                       <div class="wx-now-label" id="now-label">—</div>
@@ -116,12 +118,12 @@
                   <div class="wx-now-range" id="now-range">H: --° · L: --°</div>
                 </div>
                 <div class="wx-details">
-                  <div><span>🌡️ Feels like</span><strong id="now-feels">--</strong></div>
-                  <div><span>💧 Humidity</span><strong id="now-humidity">--</strong></div>
-                  <div><span>💨 Wind</span><strong id="now-wind">--</strong></div>
-                  <div><span>🌧️ Precipitation</span><strong id="now-precip">--</strong></div>
-                  <div><span>🌅 Sunrise</span><strong id="now-sunrise">--</strong></div>
-                  <div><span>🌇 Sunset</span><strong id="now-sunset">--</strong></div>
+                  <div><span><i class="bi bi-thermometer-half"></i> Feels like</span><strong id="now-feels">--</strong></div>
+                  <div><span><i class="bi bi-droplet"></i> Humidity</span><strong id="now-humidity">--</strong></div>
+                  <div><span><i class="bi bi-wind"></i> Wind</span><strong id="now-wind">--</strong></div>
+                  <div><span><i class="bi bi-cloud-rain"></i> Precipitation</span><strong id="now-precip">--</strong></div>
+                  <div><span><i class="bi bi-sunrise"></i> Sunrise</span><strong id="now-sunrise">--</strong></div>
+                  <div><span><i class="bi bi-sunset"></i> Sunset</span><strong id="now-sunset">--</strong></div>
                 </div>
               </div>
             </article>
@@ -130,7 +132,7 @@
               <div class="card-header">
                 <h3>Travel tips</h3>
                 <button class="btn btn-ghost btn-icon section-toggle" aria-expanded="true" aria-label="Collapse section">
-                  <span class="chevron rotated">▾</span>
+                  <span class="chevron rotated"><i class="bi bi-chevron-down"></i></span>
                 </button>
               </div>
               <div class="collapsible-body card-body">
@@ -144,7 +146,7 @@
             <div class="card-header">
               <h3>5-day forecast</h3>
               <button class="btn btn-ghost btn-icon section-toggle" aria-expanded="true" aria-label="Collapse section">
-                <span class="chevron rotated">▾</span>
+                <span class="chevron rotated"><i class="bi bi-chevron-down"></i></span>
               </button>
             </div>
             <div class="collapsible-body card-body">

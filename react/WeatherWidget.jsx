@@ -3,7 +3,7 @@ const { useState, useEffect } = React;
 const UNIT_KEY = "wanderly:unit";
 
 const codeInfo = (code) =>
-  window.weatherCodeToInfo ? window.weatherCodeToInfo(code) : { label: "—", icon: "🌡️" };
+  window.weatherCodeToInfo ? window.weatherCodeToInfo(code) : { label: "—", icon: "bi-thermometer-half" };
 
 function convert(celsius, unit) {
   return Math.round(unit === "F" ? (celsius * 9) / 5 + 32 : celsius);
@@ -33,7 +33,7 @@ function ForecastDay({ day, index, unit, weekMin, weekMax, selected, onSelect })
     >
       <span className="fc-day-name">{index === 0 ? "Today" : day.date.toLocaleDateString("en-GB", { weekday: "short" })}</span>
       <span className="fc-day-date">{day.date.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
-      <span className="fc-day-icon" title={info.label}>{info.icon}</span>
+      <i className={`fc-day-icon bi ${info.icon}`} title={info.label} aria-label={info.label}></i>
       <span className="fc-temps">
         <strong>{convert(day.max, unit)}°</strong>
         <span>{convert(day.min, unit)}°</span>
@@ -41,7 +41,7 @@ function ForecastDay({ day, index, unit, weekMin, weekMax, selected, onSelect })
       <span className="fc-bar" aria-hidden="true">
         <span className="fc-bar-fill" style={{ left: `${left}%`, width: `${Math.max(width, 6)}%` }}></span>
       </span>
-      <span className="fc-rain">💧 {day.rainChance ?? 0}%</span>
+      <span className="fc-rain"><i className="bi bi-droplet"></i> {day.rainChance ?? 0}%</span>
     </button>
   );
 }
@@ -49,24 +49,24 @@ function ForecastDay({ day, index, unit, weekMin, weekMax, selected, onSelect })
 function DayDetail({ day, unit }) {
   const info = codeInfo(day.code);
   const items = [
-    { label: "🌡️ High / Low", value: `${convert(day.max, unit)}° / ${convert(day.min, unit)}°` },
-    { label: "💨 Max wind", value: `${Math.round(day.wind)} km/h` },
-    { label: "🧴 UV index", value: `${Math.round(day.uv)} · ${uvLevel(day.uv)}` },
-    { label: "🌧️ Rain total", value: `${day.rainSum} mm` },
-    { label: "🌅 Sunrise", value: day.sunrise.slice(11, 16) },
-    { label: "🌇 Sunset", value: day.sunset.slice(11, 16) }
+    { icon: "bi-thermometer-half", label: "High / Low", value: `${convert(day.max, unit)}° / ${convert(day.min, unit)}°` },
+    { icon: "bi-wind", label: "Max wind", value: `${Math.round(day.wind)} km/h` },
+    { icon: "bi-brightness-high", label: "UV index", value: `${Math.round(day.uv)} · ${uvLevel(day.uv)}` },
+    { icon: "bi-cloud-rain", label: "Rain total", value: `${day.rainSum} mm` },
+    { icon: "bi-sunrise", label: "Sunrise", value: day.sunrise.slice(11, 16) },
+    { icon: "bi-sunset", label: "Sunset", value: day.sunset.slice(11, 16) }
   ];
 
   return (
     <div className="fc-detail" key={day.date.toISOString()}>
       <h4>
-        {info.icon} {day.date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
+        <i className={`bi ${info.icon}`}></i> {day.date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
       </h4>
       <p className="text-sm">{info.label}</p>
       <div className="fc-detail-grid">
         {items.map((item) => (
           <div className="stat" key={item.label}>
-            <div className="stat-label">{item.label}</div>
+            <div className="stat-label"><i className={`bi ${item.icon}`}></i> {item.label}</div>
             <div className="stat-value">{item.value}</div>
           </div>
         ))}
