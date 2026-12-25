@@ -30,6 +30,28 @@ $(document).ready(function () {
     };
   }
 
+  function renderUpcoming() {
+    const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
+
+    const upcoming = activities
+      .filter(function (a) { return a.date >= today; })
+      .sort(function (a, b) {
+        return (a.date + a.time).localeCompare(b.date + b.time);
+      });
+
+    const list = $('#upcoming-list').empty();
+
+    if (upcoming.length === 0) {
+      list.append($('<li>').text('Nothing planned yet.'));
+      return;
+    }
+
+    upcoming.forEach(function (a) {
+      const text = [a.date, a.time, a.title, a.city].filter(Boolean).join(' · ');
+      list.append($('<li>').text(text));
+    });
+  }
+
   function updateStats() {
     const cities = [];
     const days = [];
@@ -50,6 +72,7 @@ $(document).ready(function () {
     $('#stat-activities').text(activities.length);
     $('#stat-cities').text(cities.length);
     $('#stat-days').text(days.length);
+    renderUpcoming();
   }
 
   function handleEventClick(info) {
@@ -80,6 +103,11 @@ $(document).ready(function () {
       left: 'prev,next today',
       center: 'title',
       right: 'dayGridMonth,listWeek'
+    },
+    eventTimeFormat: {
+      hour: 'numeric',
+      minute: '2-digit',
+      meridiem: 'short'
     },
     eventClick: handleEventClick
   });
