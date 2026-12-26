@@ -19,6 +19,7 @@
 }
 .contact-info{
     background-color: #0f172a;
+    border: 2px solid #bfdbfe;
     color: white;
     padding: 32px;
     border-radius: 14px 0 0 14px;

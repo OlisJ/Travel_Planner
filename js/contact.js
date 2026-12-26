@@ -1,4 +1,8 @@
 $(document).ready(function () {
+  const phoneNumber = Math.floor(100000000 + Math.random() * 900000000).toString();
+  $("#contact-phone").text(
+    `+000 ${phoneNumber.slice(0, 3)} ${phoneNumber.slice(3, 6)} ${phoneNumber.slice(6)}`
+  );
 
   // Shfaq ose fshih gabimin e nje fushe
   function showError(field, message) {
