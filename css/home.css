@@ -1,0 +1,66 @@
+.home-hero {
+  min-height: clamp(440px, 62vh, 700px);
+  background-image: url("../images/home/paris.jpg");
+  background-position: center 46%;
+  background-color: #153d49;
+}
+.home-hero::before { background: linear-gradient(90deg, #081d32db, #081d3240 85%); }
+.kicker { font-size: .78rem; font-weight: 700; letter-spacing: .18em; color: #99f6e4; }
+.home-hero h1 { margin: 1rem 0; font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.home-hero p { margin-bottom: 1.6rem; }
+.slide-controls { display: flex; gap: 1rem; align-items: center; margin-top: 3rem; }
+.slide-controls span { font-size: .92rem; font-weight: 600; }
+.slide-controls button {
+  border: 1px solid #ffffffa8;
+  background: #0f172a55;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  color: white;
+  font-size: 1.25rem;
+  transition: background .25s;
+}
+.slide-controls button:hover { background: var(--primary); }
+.home-hero :focus-visible, #destinations :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.finder { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
+.finder label { width: min(100%, 340px); font-weight: 600; }
+.finder input { margin-top: .4rem; }
+#destinations [role=status] { margin: 1rem 0; color: #475569; }
+#destinations .card-img { height: 215px; object-fit: cover; }
+#destinations .card-body { display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+#destinations article { display: flex; flex-direction: column; }
+#destinations article[hidden] { display: none; }
+#destinations article a { margin-top: auto; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .slide-controls span { animation: reveal .35s ease-out; }
+  @keyframes reveal { from { opacity: 0; transform: translateX(6px); } }
+}
+#destinations.container { padding-inline: var(--space-5); }
+.slide-controls { flex-wrap: wrap; gap: .65rem; }
+.slide-controls .pause { width: 78px; border-radius: 24px; font-size: .92rem; }
+.finder select { margin-top: .4rem; }
+#more { display: block; margin: 2rem auto 0; }
+#more[hidden] { display: none; }
+@media (max-width: 560px) {
+  .slide-controls span { flex: 1; }
+  .slide-controls .pause { flex-basis: 100%; }
+  .finder label { width: 100%; }
+}
+
+/* All captions share one grid cell, so the widest sets its size. */
+.slide-controls .captions {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.slide-controls .captions span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  animation: none;
+}
+.slide-controls .captions .current { visibility: visible; }
+@media (max-width: 560px) {
+  .slide-controls .captions { flex: 1; }
+}
