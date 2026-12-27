@@ -1,16 +1,87 @@
 # Wanderly: Group Travel Planner
 
-## Run
-Open the folder in VS Code. Then right-click a page and choose **Open with Live Server**. React `.jsx` files only load over http, not `file://`.
+Wanderly helps you plan a trip: choose a destination, check the weather, organise your activities and get help. It is a student project built with HTML, CSS, jQuery and React.
 
-## Shared style
+## Pages
+
+| Page | File | Status |
+|---|---|---|
+| Home | `index.html` | Ready |
+| Weather | `pages/weather.html` | Ready |
+| Itinerary | `pages/itinerary.html` | Ready |
+| Budget | `pages/budget.html` | Not built yet: its menu link leads to an error |
+| Contact | `pages/contact.html` | Ready |
+| Weather in React | `weather-react/` | Ready, separate project |
+
+## Run the site
+
+1. Open the `Travel_Planner` folder in VS Code.
+2. Install the **Live Server** extension if you don't have it.
+3. Right-click `index.html` and choose **Open with Live Server**.
+
+Don't open the pages by double-clicking them: the React parts (`.jsx` files) only load over `http`, not `file://`. You also need an internet connection for the libraries, fonts and weather data.
+
+## Use the site
+
+### Home
+- The large photo changes every 5 seconds. Use **←** and **→** to change it yourself, or **Pause** to stop it.
+- Under **Destinations**, search by city or country, or filter by continent.
+- Six destinations are shown at first. **Load More** adds six more.
+- **Check weather →** opens the Weather page for that city.
+
+### Weather
+- Type a city and press **Search**, or click one of the suggested cities.
+- You see the city's details and local time, the current weather, travel tips and a 5-day forecast.
+- Click a day in the forecast for its details, and switch between **°C** and **°F**.
+- The arrow on each card hides or shows it.
+- The page remembers the last city you viewed.
+
+### Itinerary
+- Fill in the activity, city and date (the time is optional), then click **Add to itinerary**.
+- Activities appear in the calendar, which has a month view and a week list, and under **Upcoming activities**.
+- The counters show your total activities, cities and days with plans.
+- To delete an activity, click it in the calendar and confirm.
+
+### Contact
+- **Contact form:** fill in all the fields and click **Send message**. The message is only saved in your browser; it is not emailed to anyone.
+- **FAQ:** click a question to see the answer.
+- **Trip quiz:** answer two questions to get a suggested city, then open its weather.
+
+### Saved data
+There are no accounts. Activities, messages and the last city are saved in your browser's Local Storage, so they stay on that device and are lost if you clear the browser's data.
+
+## Run the React project
+
+`weather-react/` is a separate copy of the Weather page, built with React, Vite and Material UI. It needs [Node.js](https://nodejs.org) 20.19 or newer (22.12 or newer on version 22).
+
+```bash
+cd weather-react
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173. `npm install` is only needed the first time. Don't open this project with Live Server.
+
+Its Home, Itinerary and Contact links open the main site, so keep Live Server running on port 5500 too. See [weather-react/README.md](weather-react/README.md) for its structure and settings.
+
+## For developers
+
+### Files
+
+| Page | CSS | JavaScript | React |
+|---|---|---|---|
+| Home | `css/home.css` | `js/home.js` | `react/DestinationSearch.jsx` |
+| Weather | `css/weather.css` | `js/weather.js` | `react/WeatherWidget.jsx` |
+| Itinerary | `css/itinerary.css` | `js/itinerary.js` (uses FullCalendar) | None |
+| Contact | `css/contact.css` | `js/contact.js` | `react/TripQuiz.jsx` |
+
+- `js/main.js` handles the mobile menu, the active nav link and smooth scrolling on every page.
+- Weather data comes from the [Open-Meteo](https://open-meteo.com/) API, which needs no key.
+- `js/weather.js` sends the forecast to `WeatherWidget.jsx` through the `city:weather` event.
+- Photo credits for the Home page are in `images/home/SOURCES.md`.
+
+### Shared style
 - Link `css/style.css` first on every page, then your own `css/<page>.css`.
 - Use the variables (`var(--primary)`, `var(--radius)` …) and the shared classes (`.card`, `.btn btn-primary`, `.grid grid-3`, `.input` …).
 - `pages/styleguide.html` shows every component.
-- `js/main.js` handles the mobile menu, the active nav link and smooth scrolling.
-- Nav links: Home `index.html` · Weather `pages/weather.html` · Itinerary `pages/itinerary.html` · Budget `pages/budget.html` · Contact `pages/contact.html`.
-
-## Part 2: Weather & City Info
-- `pages/weather.html` and `css/weather.css`
-- `js/weather.js`: Open-Meteo API (no key), animations, collapsible sections, travel tips
-- `react/WeatherWidget.jsx`: 5-day forecast. It receives data from jQuery through the `city:weather` event.
+- Pages inside `pages/` link to Home with `../index.html`, and to each other by file name, such as `weather.html`.
