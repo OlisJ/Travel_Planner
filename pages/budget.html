@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buxheti dhe valuta | Planifikuesi i udhëtimit</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/budget.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <h1>Buxheti dhe valuta</h1>
+        <p>Mbani nën kontroll shpenzimet e udhëtimit.</p>
+      </div>
+    </header>
+
+    <div class="section-sm">
+      <div class="container budget-layout">
+        <section class="summary-card">
+          <h2>Përmbledhja</h2>
+          <div class="stats">
+            <div class="stat"><div class="stat-label">Buxheti</div><div class="stat-value" id="sum-budget">0.00 €</div></div>
+            <div class="stat"><div class="stat-label">Shpenzuar</div><div class="stat-value" id="sum-spent">0.00 €</div></div>
+            <div class="stat"><div class="stat-label">Mbetur</div><div class="stat-value" id="sum-left">—</div></div>
+          </div>
+          <div class="progress"><div id="progress-bar"></div></div>
+          <div class="form-group">
+            <label for="budget">Buxheti i udhëtimit (EUR)</label>
+            <input type="text" class="input" id="budget" inputmode="decimal" placeholder="p.sh. 800">
+            <span class="error-text" id="budget-error"></span>
+          </div>
+        </section>
+
+        <div class="grid grid-2">
+          <section class="card">
+            <div class="card-header"><h3>Konvertimi i valutës</h3></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="amount">Shuma</label>
+                <input type="text" class="input" id="amount" inputmode="decimal" value="100">
+                <span class="error-text" id="amount-error"></span>
+              </div>
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label for="from">Nga</label>
+                  <select class="select" id="from"></select>
+                </div>
+                <div class="form-group">
+                  <label for="to">Në</label>
+                  <select class="select" id="to"></select>
+                </div>
+              </div>
+              <p id="result" aria-live="polite">Po ngarkohen kurset...</p>
+              <a class="text-sm" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header"><h3>Shpenzimet</h3></div>
+            <div class="card-body" id="expenses-root"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+  <script src="js/budget.js"></script>
+
+  <script type="text/babel" src="react/budget.jsx"></script>
+</body>
+</html>
