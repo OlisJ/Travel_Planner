@@ -12,7 +12,7 @@ npm run dev
 
 Hape http://localhost:5173. Për versionin final: `npm run build`, pastaj `npm run preview`.
 
-Lidhjet Home, Itinerary dhe Contact hapin projektin kryesor, prandaj nise edhe atë me **Live Server** (dosja `Travel_Planner`, porti 5500). Adresa ndryshohet te `VITE_MAIN_SITE_URL` në `.env`.
+Lidhjet Home, Itinerary, Budget dhe Contact hapin projektin kryesor, prandaj nise edhe atë me **Live Server** (dosja `Travel_Planner`, porti 5500). Adresa ndryshohet te `VITE_MAIN_SITE_URL` në `.env`.
 
 ## Struktura
 
